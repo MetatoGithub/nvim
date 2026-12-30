@@ -1,26 +1,15 @@
+-- disable netrw (must stay first)
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.opt.termguicolors = true
+
 require('config.options')
 require('config.keybinds')
 require('config.lazy')
 
-  -- disable netrw at the very start of your init.lua
-  vim.g.loaded_netrw = 1
-  vim.g.loaded_netrwPlugin = 1
-
-  -- optionally enable 24-bit colour
-  vim.opt.termguicolors = true
-
-  local config = {
-    sort = {
-      sorter = "case_sensitive",
-    },
-    view = {
-      width = 30,
-    },
-    renderer = {
-      group_empty = true,
-    },
-    filters = {
-      dotfiles = true,
-    },
-  }
-  require("nvim-tree").setup(config)
+require("nvim-tree").setup({
+  sort = { sorter = "case_sensitive" },
+  view = { width = 30 },
+  renderer = { group_empty = true },
+  filters = { dotfiles = false },
+})

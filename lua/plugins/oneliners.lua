@@ -14,4 +14,7 @@ return {
   {
     "mbbill/undotree",
   },
+  {
+    "neovim/nvim-lspconfig",
+  },
 }
